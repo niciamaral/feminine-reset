@@ -811,6 +811,25 @@ em.gold { font-style: italic; color: var(--sienna);
   transition: all .35s ease;
 }
 .intro-cta:hover { background: rgba(232,192,106,.2); border-color: var(--gold-1); }
+/* Intro-Video (Slide 4) */
+.intro-vid-wrap {
+  width: min(92%, 420px); margin: 0 auto 2rem;
+  opacity: 0; transform: translateY(12px);
+  transition: opacity 1s .4s ease, transform 1s .4s ease;
+}
+.intro-slide.active .intro-vid-wrap { opacity: 1; transform: none; }
+.intro-vid-video {
+  width: 100%; border-radius: 12px;
+  display: block; background: rgba(0,0,0,.35);
+}
+.intro-vid-placeholder {
+  width: 100%; aspect-ratio: 16/9; border-radius: 12px;
+  background: rgba(0,0,0,.35); border: 1px solid rgba(232,192,106,.25);
+  display: none; align-items: center; justify-content: center;
+  flex-direction: column; gap: .8rem; color: rgba(245,239,230,.45);
+  font-family: 'Outfit', sans-serif; font-size: .7rem; letter-spacing: .12em;
+}
+.intro-vid-placeholder .ivp-icon { font-size: 2.2rem; color: rgba(232,192,106,.4); }
 
 /* ── ATEM-KUGEL FULLSCREEN (Intro-Zeremonie) ─────────────────────── */
 #atem-kugel {
@@ -1469,13 +1488,31 @@ em.gold { font-style: italic; color: var(--sienna);
     <button class="intro-tap" onclick="nextSlide()">weiter →</button>
   </div>
 
-  <!-- Slide 3 — CTA -->
+  <!-- Slide 3 -->
   <div class="intro-slide" id="is3">
     <div class="intro-ghost">III</div>
     <div class="intro-eyebrow">BIST DU BEREIT?</div>
     <h1 class="intro-h"><em>Betritt den Raum.</em></h1>
     <div class="intro-div"></div>
     <p class="intro-sub">30 Tage. Dein Thema. Dein Körper. Bilaterale Stimulation. Täglich 5 Minuten.</p>
+    <button class="intro-tap" onclick="nextSlide()">weiter →</button>
+  </div>
+
+  <!-- Slide 4 — Willkommen-Video -->
+  <div class="intro-slide" id="is4">
+    <div class="intro-ghost">IV</div>
+    <div class="intro-eyebrow">EIN WORT VON NICOLE</div>
+    <h1 class="intro-h" style="font-size:clamp(1.7rem,6vw,2.6rem);margin-bottom:1.4rem"><em>Bevor du anfängst.</em></h1>
+    <div class="intro-vid-wrap">
+      <video class="intro-vid-video" controls preload="none"
+        onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+        <source src="videos/tag-01-intro.mp4" type="video/mp4">
+      </video>
+      <div class="intro-vid-placeholder">
+        <div class="ivp-icon">▷</div>
+        <div>Video folgt</div>
+      </div>
+    </div>
     <div class="intro-cta-wrap">
       <button class="intro-cta" onclick="openIntroKugel()">RAUM BETRETEN</button>
     </div>
@@ -1486,6 +1523,7 @@ em.gold { font-style: italic; color: var(--sienna);
     <div class="intro-dot on" onclick="goSlide(0)"></div>
     <div class="intro-dot" onclick="goSlide(1)"></div>
     <div class="intro-dot" onclick="goSlide(2)"></div>
+    <div class="intro-dot" onclick="goSlide(3)"></div>
   </div>
 
 </div>
@@ -1501,14 +1539,9 @@ em.gold { font-style: italic; color: var(--sienna);
 
     <div class="ocard"><label>Dein Name</label><input type="text" id="on" placeholder="z.B. Sofia"></div>
     <div class="ocard">
-      <label>Was wünschst du dir wirklich — aus deinem tiefsten Herzen?</label>
-      <textarea id="ow" placeholder="z.B. Endlich eine Liebe, in der ich mich wirklich zeigen kann. · Eine innere Ruhe, die nicht von außen abhängt. · Das Gefühl, endlich in meiner weiblichen Kraft anzukommen."></textarea>
-      <p class="oh">Nicht was du loslassen willst — sondern was du in den nächsten 30 Tagen erschaffen möchtest.</p>
-    </div>
-    <div class="ocard">
-      <label>Mein Pakt mit mir selbst</label>
-      <input type="text" id="oa" placeholder="In 30 Tagen werde ich...">
-      <p class="oh">Schließe einen Pakt mit dir. Die neue Realität beginnt mit der klaren Ausrichtung auf das, was du willst — nicht irgendwann, sondern jetzt.</p>
+      <label>Was wünschst du dir tief innen für dich?</label>
+      <textarea id="ow" placeholder="z.B. Endlich eine Liebe, in der ich mich wirklich zeigen kann. · Eine innere Ruhe, die nicht von außen abhängt. · Das Gefühl, angekommen zu sein — in mir selbst."></textarea>
+      <p class="oh">Nicht das Konkrete — sondern das Gefühl. Was möchtest du eines Tages sagen: Das habe ich mir gegeben?</p>
     </div>
 
     <div class="disclaimer-footer" style="margin-top:1.2rem; border-top:none; padding-top:0;">
@@ -1573,8 +1606,12 @@ em.gold { font-style: italic; color: var(--sienna);
     </div>
 
     <div class="wstrip">
-      <div class="we">Mein Herzenswunsch — ich erschaffe ihn</div>
+      <div class="we">Mein Herzenswunsch</div>
       <div class="ww" id="ww">—</div>
+    </div>
+    <div class="wstrip" id="fstrip" style="display:none">
+      <div class="we">Meine eine Sache · 30 Tage</div>
+      <div class="ww" id="fv">—</div>
     </div>
 
     <div class="wnav">
@@ -1713,6 +1750,7 @@ qs:[
   {e:'Dein Fokusbereich',q:'Schau dir deinen Fokusbereich an — was spürst du, wenn du dich wirklich darauf einlässt?',h:'z.B. „Partnerschaft – da ist eine tiefe Sehnsucht nach echter Verbundenheit.“'},
   {e:'Die Wahrheit darunter',q:'Was steckt wirklich hinter dieser Unzufriedenheit? Nicht die Oberfläche — was ist das tiefere Gefühl?',h:'z.B. „Hinter dem Karriere-Thema steckt die Angst, nicht gut genug zu sein."'},
   {e:'Was du dir wünschst',q:'Wie sieht dieser Bereich aus, wenn er wirklich erfüllt ist? Beschreibe es so lebendig wie möglich.',h:'z.B. „Ich wache morgens neben jemandem auf, der mich wirklich kennt und liebt."'},
+  {e:'Meine eine Sache',q:'Jetzt, wo du das Lebensrad gesehen hast — welche eine Sache möchtest du in diesen 30 Tagen wirklich verändern? Konkret. Klar. Nur eine.',h:'z.B. „Ich möchte aufhören, mich in Beziehungen kleiner zu machen." · „Ich möchte meine Karriere so führen, dass sie sich nach mir anfühlt." · „Ich möchte lernen, Nein zu sagen, ohne mich zu erklären."'},
 ],
 lebensrad:true,bil:false,affirmation:'Ich erkenne mich ehrlich — das ist der erste Akt der Selbstliebe.'},
 
@@ -2113,9 +2151,6 @@ function begin(){
   if(!n){alert('Bitte gib deinen Namen ein.');return;}
   S.name=n;
   S.wish=(document.getElementById('ow').value||'').trim()||'Meine innere Veränderung.';
-  S.affirmation=(document.getElementById('oa').value||'').trim()||'Ich bin bereit, mich zu verändern.';
-  const fp=document.querySelector('#ob .ap.on');
-  S.focus=fp?fp.textContent:'';
   sv0();sh('dsh');rd();
 }
 
@@ -2132,6 +2167,8 @@ function rd(){
   document.getElementById('hg').textContent='Hallo, '+S.name;
   document.getElementById('hs').textContent=done>0?`${done} von 30 Tagen · ${pct}% deiner Reise`:'Deine Reise beginnt heute.';
   document.getElementById('ww').textContent='"'+S.wish+'"';
+  const fstrip=document.getElementById('fstrip');
+  if(S.focus&&fstrip){fstrip.style.display='';document.getElementById('fv').textContent='"'+S.focus+'"';}
   document.getElementById('tcday').textContent=cur.d;
   document.getElementById('tct').textContent=cur.title;
   document.getElementById('tcd').textContent=cur.desc;
@@ -2281,20 +2318,8 @@ function bld(day,e){
   }
 
 
-  // Intro (fokus=GOLD auf rotem Hintergrund)
-  const gc=day.w===3?'linear-gradient(140deg,var(--sienna-d),var(--sienna) 50%,var(--gold) 100%)':
-           day.w===4?'linear-gradient(140deg,var(--sienna-d),var(--sienna-1) 60%,var(--gold) 100%)':
-           'linear-gradient(140deg,var(--sienna-d),var(--sienna) 60%,var(--sienna-1) 100%)';
-  h+=`<div class="dint reveal" style="background:${gc}">
-    <div class="dint-num">${day.d}</div>
-    <div class="ditag">Tag ${day.d} · ${WL[day.w]}</div>
-    <div class="ditl">${day.title}</div>
-    <div class="ditx">${fx(day.intro,true).replace(/\n/g,'<br>')}</div>
-  </div>`;
-
-  // Video (z.B. Tag 5 — Körper-Routine)
-  if(day.video){
-    h+=`<div class="day-video ${rv()}">
+  // Video-Helper (wiederverwendbar)
+  const videoBlock=()=>`<div class="day-video ${rv()}">
       <div class="dv-header">
         <div class="dv-dot"></div>
         <div class="dv-eye">${day.videoTitle||'Video'}</div>
@@ -2310,7 +2335,23 @@ function bld(day,e){
       </div>
       <div class="dv-desc">${day.videoDesc||''}</div>
     </div>`;
-  }
+
+  // Video ZUERST (z.B. Tag 1 — Willkommen-Video vor allem anderen)
+  if(day.video && day.videoFirst) h+=videoBlock();
+
+  // Intro (fokus=GOLD auf rotem Hintergrund)
+  const gc=day.w===3?'linear-gradient(140deg,var(--sienna-d),var(--sienna) 50%,var(--gold) 100%)':
+           day.w===4?'linear-gradient(140deg,var(--sienna-d),var(--sienna-1) 60%,var(--gold) 100%)':
+           'linear-gradient(140deg,var(--sienna-d),var(--sienna) 60%,var(--sienna-1) 100%)';
+  h+=`<div class="dint reveal" style="background:${gc}">
+    <div class="dint-num">${day.d}</div>
+    <div class="ditag">Tag ${day.d} · ${WL[day.w]}</div>
+    <div class="ditl">${day.title}</div>
+    <div class="ditx">${fx(day.intro,true).replace(/\n/g,'<br>')}</div>
+  </div>`;
+
+  // Video NACH Intro (Standard — z.B. Tag 5 Körper-Routine)
+  if(day.video && !day.videoFirst) h+=videoBlock();
 
   // Atemkugel als Tagesimpuls (Einatmen vor dem Tag)
   h+=`<div class="atem-trigger ${rv()}" onclick="openDayAtem('${day.impulse.replace(/'/g,"\\'")}')">
@@ -2727,7 +2768,7 @@ function playReset(){
 
 // ── INTRO SLIDES ──────────────────────────────────────────
 let introIdx=0;
-const INTRO_SLIDES=['is1','is2','is3'];
+const INTRO_SLIDES=['is1','is2','is3','is4'];
 function goSlide(i){
   introIdx=i;
   INTRO_SLIDES.forEach((id,j)=>{const el=document.getElementById(id);if(el)el.classList.toggle('active',j===i);});
@@ -2879,8 +2920,13 @@ function sav(d){
   (day.postqs||[]).forEach((_,i)=>{const el=document.getElementById('pj'+i);if(el)e['pj'+i]=el.value;});
   const si=document.getElementById('day-summary-input');
   if(si)e.summary=si.value.trim();
-  // Tag 1: Fokusbereich aus Lebensrad
-  if(d===1){const fv=document.getElementById('lbf');if(fv&&fv.textContent&&fv.textContent!=='–')S.focus=fv.textContent.trim();}
+  // Tag 1: "Meine eine Sache" (j3) wird zu S.focus; Fallback: Lebensrad-Bereich
+  if(d===1){
+    const jfocus=document.getElementById('j3');
+    const jv=jfocus?jfocus.value.trim():'';
+    if(jv)S.focus=jv;
+    else{const fv=document.getElementById('lbf');if(fv&&fv.textContent&&fv.textContent!=='–')S.focus=fv.textContent.trim();}
+  }
   sv0();sE();
   showAffirm(d,day);
 }
